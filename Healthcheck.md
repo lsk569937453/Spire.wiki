@@ -1,6 +1,6 @@
 # Health Check
-## Configuration
-### Http
+## Http Health Check
+### Configuration File
 ```
 - listen_port: 9885
   service_config:
@@ -24,4 +24,5 @@
         - base_route:
             endpoint: http://192.168.0.1:4450
 ```
+### Dashboard
 ![](https://raw.githubusercontent.com/lsk569937453/image_repo/main/silverwind-wiki/Screenshot%20from%202023-04-16%2016-57-38.png)
