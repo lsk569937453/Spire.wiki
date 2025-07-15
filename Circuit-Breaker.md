@@ -1,4 +1,4 @@
-# Anomaly Detection
+# Circuit Breaker
 ## Configuration File
 ```
 log_level: debug
