@@ -35,9 +35,9 @@ create the new listener list like following:
 ![sss](https://raw.githubusercontent.com/lsk569937453/image_repo/main/silverwind-wiki/wiki2.drawio.png)
 ### Configuration File
 ```
-- listen_port: 443
-  service_config:
-    server_type: Https
+servers:
+  - listen: 443
+    protocol: https
     cert_str: |-
       -----BEGIN CERTIFICATE-----
       MIIDoTCCAomgAwIBAgIUXs7QoXvLAbQIvmDT09/v43EfDJowDQYJKoZIhvcNAQEL
@@ -91,24 +91,21 @@ create the new listener list like following:
       peIJpwo+Kuf964DexDVglw==
       -----END PRIVATE KEY-----
     routes:
-    - matcher:
-        prefix: /api/v1/
-        prefix_rewrite: ssss
-      route_cluster:
-        type: RandomRoute
-        routes:
-        - base_route:
-            endpoint: http://192.168.0.1:8888/
-        - base_route:
-            endpoint: http://192.168.0.2:9987/
-    - matcher:
-        prefix: /api/v2
-        prefix_rewrite: /
-      route_cluster:
-        type: RandomRoute
-        routes:
-        - base_route:
-            endpoint: https://192.168.0.3:443/
+      - matcher:
+          prefix: /api/v1
+          prefix_rewrite: /
+        forward_to:
+          kind: random
+          targets:
+            - endpoint: http://192.168.0.1:8888/
+            - endpoint: http://192.168.0.2:9987/
+      - matcher:
+          prefix: /api/v2
+          prefix_rewrite: /
+        forward_to:
+          kind: random
+          targets:
+            - endpoint: https://192.168.0.3:443/
 ```
 ### Change config over the Silverwind Dashboard
 #### Manual Certificate
