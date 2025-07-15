@@ -4,28 +4,25 @@
 You could config the route in the config file.So the application will load the config file when starting.
 ### Read config from Configuration File
 ```
-- listen_port: 80
-  service_config:
-    server_type: Http
+servers:
+  - listen: 80
+    protocol: http
     routes:
-    - matcher:
-        prefix: /api/v1
-        prefix_rewrite: /
-      route_cluster:
-        type: RandomRoute
-        routes:
-        - base_route:
-            endpoint: http://192.168.0.1:8888/
-        - base_route:
-            endpoint: http://192.168.0.2:9987/
-    - matcher:
-        prefix: /api/v2
-        prefix_rewrite: /
-      route_cluster:
-        type: RandomRoute
-        routes:
-        - base_route:
-            endpoint: https://192.168.0.3:443/
+      - matcher:
+          prefix: /api/v1
+          prefix_rewrite: /
+        forward_to:
+          kind: random
+          targets:
+            - endpoint: http://192.168.0.1:8888/
+            - endpoint: http://192.168.0.2:9987/
+      - matcher:
+          prefix: /api/v2
+          prefix_rewrite: /
+        forward_to:
+          kind: random
+          targets:
+            - endpoint: https://192.168.0.3:443/
 ```
 ### Change config over the Silverwind Dashboard
 And you could also create the new route after the silverwind started.
