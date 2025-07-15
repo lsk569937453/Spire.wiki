@@ -1,5 +1,5 @@
-# Awesome Silverwind
-## Silverwind as Http Proxy
+# Awesome Spire
+## Spire as Http Proxy
 ![ssss](https://raw.githubusercontent.com/lsk569937453/image_repo/main/silverwind-wiki/wiki1.drawio.png)  
 You could config the route in the config file.So the application will load the config file when starting.
 ### Read config from Configuration File
