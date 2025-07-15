@@ -24,14 +24,14 @@ servers:
           targets:
             - endpoint: https://192.168.0.3:443/
 ```
-### Change config over the Silverwind Dashboard
-And you could also create the new route after the silverwind started.
+### Change config over the Spire Dashboard
+And you could also create the new route after the spire started.
 After you started the dashboard,just click "Listener List"=>"Create New Listener".Then you could create new route.
 ![image](https://raw.githubusercontent.com/lsk569937453/image_repo/main/silverwind-wiki/Screenshot%20from%202023-04-16%2007-45-21.png)
 If the second route has the same listening port as the first one,just 
 create the new listener list like following:
 ![image](https://raw.githubusercontent.com/lsk569937453/image_repo/main/silverwind-wiki/Screenshot%20from%202023-04-16%2007-52-14.png)
-## Silverwind as Https Proxy
+## Spire as Https Proxy
 ![sss](https://raw.githubusercontent.com/lsk569937453/image_repo/main/silverwind-wiki/wiki2.drawio.png)
 ### Configuration File
 ```
@@ -107,7 +107,7 @@ servers:
           targets:
             - endpoint: https://192.168.0.3:443/
 ```
-### Change config over the Silverwind Dashboard
+### Change config over the Spire Dashboard
 #### Manual Certificate
 You could type the key and cert in the input of html like following:
 ![sss](https://raw.githubusercontent.com/lsk569937453/image_repo/main/silverwind-wiki/Screenshot%20from%202023-04-16%2008-50-50.png)
