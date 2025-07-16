@@ -14,3 +14,72 @@ Here's the step-by-step flow when a request comes in:
 8. **HTTP Response Egress:** The gateway sends a standard HTTP response with a JSON body back to the original client.
 
 # Configuring the Gateway for Translation
+Your configuration file perfectly illustrates this setup. Let's break down the key directives that enable protocol translation:
+```
+log_level: info
+servers:
+  - listen: 8084        # 1. The gateway listens for standard HTTP traffic from clients.
+    protocol: http
+    routes:
+      - matcher:
+          prefix: /
+          prefix_rewrite : /
+        forward_to: grpc://grpcb.in:9000  # 2. It knows the final destination speaks gRPC.
+        transcode:                        # 3. This block activates the translation feature.
+          proto_descriptor_set: "./config/examples/hello.pb" # 4. This is the "dictionary" used for translation.
+```
+This configuration explicitly tells the gateway to accept HTTP traffic and translate it to gRPC before forwarding it, using hello.pb as the guide for the translation process.
+
+# A Practical Guide to Enabling Translation
+To enable this functionality for your own services, you only need the service's .proto file.
+## Step 1: Define the Translation Rules in Your .proto File
+The translation rules are not defined in the gateway, but within the .proto file itself using google.api.http annotations. This keeps the service contract and its HTTP representation in one place.
+```
+syntax = "proto3";
+
+package hello;
+
+import "google/api/annotations.proto"; // Required for HTTP annotations
+
+service HelloService {
+  rpc LotsOfGreetings(stream HelloRequest) returns (HelloResponse) {
+    // This block defines the translation rule for this RPC.
+    option (google.api.http) = {
+      // It maps an HTTP POST on this path to this gRPC method.
+      post: "/hello.HelloService/LotsOfGreetings"
+      // It specifies that the entire HTTP body becomes the gRPC request message.
+      body: "*"
+    };
+  }
+}
+
+message HelloRequest {
+  string greeting = 1;
+}
+
+message HelloResponse {
+  string reply = 1;
+}
+```
+## Step 2: Create the Translation Dictionary (.pb file)
+Compile your .proto file into the descriptor set format that the gateway can read. This creates the machine-readable "dictionary" from your human-readable rules.
+You'll need protoc and the [Google APIs protos](https://www.google.com/url?sa=E&q=https%3A%2F%2Fgithub.com%2Fgoogleapis%2Fgoogleapis).
+```
+# This command compiles the .proto file into the .pb descriptor set.
+protoc -I. -I/path/to/googleapis \
+  --include_imports \
+  --descriptor_set_out=hello.pb \
+  hello.proto
+```
+
+## Step 3: Test the End-to-End Translation
+With the gateway configured and running, you can now send a simple HTTP/JSON request and trust the gateway to handle the complex translation work.
+```
+# Send a standard HTTP POST request with a JSON body.
+curl --noproxy "*" http://127.0.0.1:8084/hello.HelloService/LotsOfGreetings \
+  -X POST \
+  -H "Content-Type: application/json" \
+  -d '{"greeting":"ccccc"}' \
+  -v
+```
+
