@@ -63,7 +63,7 @@ This parameter specifies which HTTP methods are allowed for cross-origin request
 *   **Description**: A list of HTTP methods that the server will allow. Requests with methods not listed here will be blocked.
 *   **Allowed Values**: `GET`, `POST`, `PUT`, `DELETE`, `HEAD`, `OPTIONS`
 
-### Example:*
+### Example:
 ```
 allowed_methods:
   - PUT
