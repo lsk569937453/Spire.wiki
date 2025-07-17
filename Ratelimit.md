@@ -2,57 +2,46 @@
 ## Token Bucket Rate Limit
 ### Configuration File
 ```
-- listen_port: 9885
-  service_config:
-    server_type: Http
+log_level: debug
+servers:
+  - listen: 8084
+    protocol: http
     routes:
-    - matcher:
-        prefix: /api/
-        prefix_rewrite: ssss
-      allow_deny_list: []
-      ratelimit:
-        type: TokenBucketRateLimit
-        rate_per_unit: 40
-        unit:
-          type: Second
-        capacity: 1000
-        limit_location:
-          type: Header
-          key: user
-          value: lsk123
-      route_cluster:
-        type: PollRoute
-        routes:
-        - base_route:
-            endpoint: http://192.168.0.1:4450
+      - matcher:
+          prefix: /
+          prefix_rewrite: /
+        forward_to: http://httpbin.org/
+        middlewares:
+          - kind: rate_limit
+            limiter: token_bucket
+            capacity: 10
+            rate_per_unit: 3
+            unit:
+              kind: Hour
+            scope:
+              kind: IP
+              value: 127.0.0.1
 ```
-### Dashboard
-![](https://raw.githubusercontent.com/lsk569937453/image_repo/main/silverwind-wiki/Screenshot%20from%202023-04-16%2016-45-33.png)
 ## Fixed Window RateLimit
 ### Configuration File
 ```
-- listen_port: 9885
-  service_config:
-    server_type: Http
+log_level: debug
+servers:
+  - listen: 8084
+    protocol: http
     routes:
-    - matcher:
-        prefix: /api/
-        prefix_rewrite: /
-      allow_deny_list: []
-      ratelimit:
-        type: FixedWindowRateLimit
-        rate_per_unit: 40
-        unit:
-          type: Second
-        limit_location:
-          type: Header
-          key: user
-          value: lsk123
-      route_cluster:
-        type: PollRoute
-        routes:
-        - base_route:
-            endpoint: http://192.168.0.1:4450
+      - matcher:
+          prefix: /
+          prefix_rewrite: /
+        forward_to: http://httpbin.org/
+        middlewares:
+          - kind: rate_limit
+            limiter: fixed_window
+            rate_per_unit: 3
+            unit:
+              kind: Hour
+            scope:
+              kind: IP
+              value: 127.0.0.1
+
 ```
-### Dashboard
-![](https://raw.githubusercontent.com/lsk569937453/image_repo/main/silverwind-wiki/Screenshot%20from%202023-04-16%2016-53-46.png)
