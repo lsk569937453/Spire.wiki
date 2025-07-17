@@ -2,41 +2,64 @@
 ## Api Key Auth
 ### Configuration File
 ```
-- listen_port: 3385
-  service_config:
-    server_type: Http
+servers:
+  - listen: 8082
+    protocol: http
     routes:
-    - matcher:
-        prefix: /api
-        prefix_rewrite: /
-      authentication:
-        type: ApiKeyAuth
-        key: user
-        value: lsk
-      route_cluster:
-        type: PollRoute
-        routes:
-        - base_route:
-            endpoint: http://192.168.0.1:4450
+      - matcher:
+          prefix: /api
+          prefix_rewrite: /
+        forward_to:
+          kind: poll
+          targets:
+            - endpoint: http://127.0.0.1:9394
+            - endpoint: http://127.0.0.1:9395
+            - endpoint: http://127.0.0.1:9396
+        middlewares:
+          - kind: authentication
+            scheme: api_key
+            key: test
+            value: test
 ```
 
 ## Basic Auth
 ### Configuration File
 ```
-- listen_port: 5847
-  service_config:
-    server_type: Http
+servers:
+  - listen: 8082
+    protocol: http
     routes:
-    - matcher:
-        prefix: /api/
-        prefix_rewrite: /
-      allow_deny_list: []
-      authentication:
-        type: BasicAuth
-        credentials: lsk123456
-      route_cluster:
-        type: PollRoute
-        routes:
-        - base_route:
-            endpoint: http://192.168.0.1:4450
+      - matcher:
+          prefix: /api
+          prefix_rewrite: /
+        forward_to:
+          kind: poll
+          targets:
+            - endpoint: http://127.0.0.1:9394
+            - endpoint: http://127.0.0.1:9395
+            - endpoint: http://127.0.0.1:9396
+        middlewares:
+          - kind: authentication
+            scheme: basic
+            credentials: user:pass
+```
+
+
+## JWT Auth
+### Configuration File
+```
+log_level: debug
+servers:
+  - listen: 8084
+    protocol: http
+    routes:
+      - matcher:
+          prefix: /
+          prefix_rewrite: /
+        forward_to: http://httpbin.org/
+        middlewares:
+          - kind: authentication
+            scheme: jwt
+            secret: test
+            algorithm: HS256
 ```
