@@ -35,8 +35,7 @@ This parameter specifies which origins are allowed to access the resources.
 - Description:
   - To allow any origin, use the wildcard character *.
   - To allow a specific list of origins, provide a list of strings. These strings can be exact domain names or regular expressions to match a pattern of domains.
-
-**Examples:**
+### Examples:
 
 Allow a single, specific origin:
 ```
@@ -57,14 +56,14 @@ Allow any origin (use with caution):
 allowed_origins: "*"
 ```
 
-## `allowed_methods`
+## allowed_methods
 This parameter specifies which HTTP methods are allowed for cross-origin requests.
 
 *   **Type**: `list of strings`
 *   **Description**: A list of HTTP methods that the server will allow. Requests with methods not listed here will be blocked.
 *   **Allowed Values**: `GET`, `POST`, `PUT`, `DELETE`, `HEAD`, `OPTIONS`
 
-**Example:**
+### Example:*
 ```
 allowed_methods:
   - PUT
