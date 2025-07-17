@@ -1,16 +1,19 @@
-# 文档目录
+# Spire Gateway Docs
 
-- **入门指南**
+- **Overview**
   - [[Home]]
-  - [[快速入门]]
-  - [[安装指南]]
+  - [[How Spire Handles Data|How Spire Handle The Data]]
 
-- **核心功能**
-  - [[功能A介绍]]
-  - [[功能B介绍|功能B的详细说明]]
-    - [[功能B的子功能1]]
-    - [[功能B的子功能2]]
+- **Core Features**
+  - [[Health Checks]]
+  - [[HTTP-to-gRPC Protocol Translation]]
 
-- **高级主题**
-  - [[高级配置]]
-  - [[API参考]]
+- **Middlewares**
+  - [[Authentication Middleware]]
+  - [[Circuit Breaker Middleware]]
+  - [[CORS Middleware]]
+  - [[Forwarded Headers Middleware|Forward Headers Middleware]]
+  - [[IP Allow-Deny Middleware|IP Allow Deny Middleware]]
+  - [[Rate-Limiting Middleware]]
+  - [[Request Headers Middleware]]
+  - [[Rewrite Headers Middleware]]
