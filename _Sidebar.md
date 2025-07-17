@@ -6,7 +6,7 @@
 
 - **Core Features**
   - [[Health Checks]]
-  - [[HTTP-to-gRPC Protocol Translation]]
+  - [[HTTP‐to‐gRPC Protocol Translation]]
 
 - **Middlewares**
   - [[Authentication Middleware]]
